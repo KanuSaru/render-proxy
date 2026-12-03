@@ -1,0 +1,14 @@
+# Cloudflare Worker that serves Render apps from erickdonado.com subdomains.
+# Deploy:  npx wrangler deploy
+# Each route below makes Cloudflare create the subdomain's DNS record and
+# HTTPS certificate. A subdomain must not already have its own DNS record.
+
+name = "render-proxy"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+routes = [
+  { pattern = "otp.erickdonado.com", custom_domain = true },
+  { pattern = "alacena.erickdonado.com", custom_domain = true },
+]
