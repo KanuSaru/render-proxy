@@ -1,5 +1,7 @@
 # render-proxy
 
+[![tests](https://github.com/KanuSaru/render-proxy/actions/workflows/tests.yml/badge.svg)](https://github.com/KanuSaru/render-proxy/actions/workflows/tests.yml)
+
 English · [Español](README.es.md)
 
 A Cloudflare Worker that serves my Render apps from `erickdonado.com` subdomains.
