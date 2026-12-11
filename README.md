@@ -12,7 +12,8 @@ Render's free workspace allows only two custom domains. This Worker answers on a
 |---|---|
 | `otp.erickdonado.com` | [otp-auth-fastapi](https://github.com/KanuSaru/otp-auth-fastapi) |
 | `alacena.erickdonado.com` | [alacena](https://github.com/KanuSaru/alacena) |
-| `etymon.erickdonado.com` | [etymon](https://github.com/KanuSaru/etymon) |
+| `unearth.erickdonado.com` | [unearth](https://github.com/KanuSaru/unearth) |
+| `etymon.erickdonado.com` | redirects to `unearth.erickdonado.com` (the app's first name) |
 
 Static sites (GitHub Pages) don't need it: Pages has no custom-domain limit.
 
@@ -22,6 +23,7 @@ Static sites (GitHub Pages) don't need it: Pages has no custom-domain limit.
 - Sets `X-Forwarded-For` to the visitor's real IP (from Cloudflare), replacing whatever the visitor sent. The apps rate-limit by IP, and with Uvicorn's `--proxy-headers --forwarded-allow-ips "*"` they read it from there. Without this, every visitor would share the Worker's IP.
 - Drops Cloudflare's own `CF-*` headers: Render is behind Cloudflare too, and it refuses requests that arrive carrying them (403).
 - Rewrites redirects that point to the `.onrender.com` address so visitors stay on the subdomain.
+- A renamed app's old subdomain (`MOVED`) redirects to the new one, keeping path and query: 301, or 308 for requests other than GET and HEAD so they keep their method and body.
 - Any other host gets a 404.
 
 ## Add an app
@@ -35,7 +37,7 @@ Static sites (GitHub Pages) don't need it: Pages has no custom-domain limit.
 
 ```bash
 npm install
-npm test               # 9 tests with Node's test runner, no network
+npm test               # 11 tests with Node's test runner, no network
 npx wrangler login     # once
 npm run deploy
 ```

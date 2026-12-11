@@ -6,17 +6,30 @@
  * .onrender.com address, so Render never needs a custom domain.
  *
  * To add an app: put its subdomain in UPSTREAMS and in wrangler.toml's routes.
+ * To rename one: move it in UPSTREAMS and send the old subdomain to the new one
+ * in MOVED (keep both in wrangler.toml's routes).
  */
 
 export const UPSTREAMS = {
   "otp.erickdonado.com": "otp-auth-api-ggcf.onrender.com",
   "alacena.erickdonado.com": "recetas-ia-rwzn.onrender.com",
-  "etymon.erickdonado.com": "etymon-dpsu.onrender.com",
+  "unearth.erickdonado.com": "etymon-dpsu.onrender.com",
+};
+
+// Old subdomains, permanently redirected to the new ones with path and query.
+export const MOVED = {
+  "etymon.erickdonado.com": "unearth.erickdonado.com",
 };
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    const moved = MOVED[url.hostname];
+    if (moved) {
+      url.hostname = moved;
+      // 308 for anything but GET/HEAD keeps the method and body (an old API client's POST).
+      return Response.redirect(url.toString(), ["GET", "HEAD"].includes(request.method) ? 301 : 308);
+    }
     const upstream = UPSTREAMS[url.hostname];
     if (!upstream) return new Response("Unknown host", { status: 404 });
 

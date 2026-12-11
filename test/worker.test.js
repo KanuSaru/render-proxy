@@ -1,7 +1,7 @@
 // Run with: npm test   (Node's built-in test runner, no network)
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import worker, { UPSTREAMS } from "../worker.js";
+import worker, { MOVED, UPSTREAMS } from "../worker.js";
 
 let sent;
 beforeEach(() => {
@@ -84,4 +84,17 @@ test("Cloudflare's own CF-* headers are not forwarded", async () => {
     assert.equal(sent.headers.get(name), null, name);
   }
   assert.equal(sent.headers.get("X-Forwarded-For"), "203.0.113.7");
+});
+
+test("a moved subdomain redirects to its new name, keeping path and query", async () => {
+  const res = await worker.fetch(new Request("https://etymon.erickdonado.com/w/%C3%A1rbol?lang=es"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://unearth.erickdonado.com/w/%C3%A1rbol?lang=es");
+  assert.equal(sent, null);
+  const post = await worker.fetch(new Request("https://etymon.erickdonado.com/api/analyze", { method: "POST", body: "{}" }));
+  assert.equal(post.status, 308);
+});
+
+test("every moved subdomain points at a routed one", () => {
+  for (const target of Object.values(MOVED)) assert.ok(UPSTREAMS[target], target);
 });

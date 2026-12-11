@@ -11,5 +11,6 @@ workers_dev = false
 routes = [
   { pattern = "otp.erickdonado.com", custom_domain = true },
   { pattern = "alacena.erickdonado.com", custom_domain = true },
-  { pattern = "etymon.erickdonado.com", custom_domain = true },
+  { pattern = "unearth.erickdonado.com", custom_domain = true },
+  { pattern = "etymon.erickdonado.com", custom_domain = true },   # redirects to unearth (MOVED in worker.js)
 ]

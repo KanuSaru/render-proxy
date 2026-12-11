@@ -12,7 +12,8 @@ El plan gratuito de Render solo permite dos dominios propios. Este Worker respon
 |---|---|
 | `otp.erickdonado.com` | [otp-auth-fastapi](https://github.com/KanuSaru/otp-auth-fastapi) |
 | `alacena.erickdonado.com` | [alacena](https://github.com/KanuSaru/alacena) |
-| `etymon.erickdonado.com` | [etymon](https://github.com/KanuSaru/etymon) |
+| `unearth.erickdonado.com` | [unearth](https://github.com/KanuSaru/unearth) |
+| `etymon.erickdonado.com` | redirige a `unearth.erickdonado.com` (el primer nombre de la app) |
 
 Los sitios estáticos (GitHub Pages) no lo necesitan: Pages no tiene límite de dominios propios.
 
@@ -22,6 +23,7 @@ Los sitios estáticos (GitHub Pages) no lo necesitan: Pages no tiene límite de 
 - Pone en `X-Forwarded-For` la IP real del visitante (la que ve Cloudflare) y descarta la que el visitante haya enviado. Las apps limitan peticiones por IP, y con `--proxy-headers --forwarded-allow-ips "*"` de Uvicorn la leen de ahí. Sin esto, todos los visitantes compartirían la IP del Worker.
 - Quita las cabeceras `CF-*` de Cloudflare: Render también está detrás de Cloudflare y rechaza las peticiones que llegan con ellas (403).
 - Reescribe las redirecciones que apuntan a la dirección `.onrender.com`, para que el visitante se quede en el subdominio.
+- El subdominio antiguo de una app renombrada (`MOVED`) redirige al nuevo, con la misma ruta y consulta: 301, o 308 para las peticiones que no son GET ni HEAD, que así conservan su método y cuerpo.
 - Cualquier otro dominio recibe un 404.
 
 ## Agregar una app
@@ -35,7 +37,7 @@ Los sitios estáticos (GitHub Pages) no lo necesitan: Pages no tiene límite de 
 
 ```bash
 npm install
-npm test               # 9 pruebas con el test runner de Node, sin red
+npm test               # 11 pruebas con el test runner de Node, sin red
 npx wrangler login     # una vez
 npm run deploy
 ```
