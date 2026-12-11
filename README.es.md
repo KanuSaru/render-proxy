@@ -12,6 +12,7 @@ El plan gratuito de Render solo permite dos dominios propios. Este Worker respon
 |---|---|
 | `otp.erickdonado.com` | [otp-auth-fastapi](https://github.com/KanuSaru/otp-auth-fastapi) |
 | `alacena.erickdonado.com` | [alacena](https://github.com/KanuSaru/alacena) |
+| `etymon.erickdonado.com` | [etymon](https://github.com/KanuSaru/etymon) |
 
 Los sitios estáticos (GitHub Pages) no lo necesitan: Pages no tiene límite de dominios propios.
 

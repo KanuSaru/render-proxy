@@ -11,6 +11,7 @@
 export const UPSTREAMS = {
   "otp.erickdonado.com": "otp-auth-api-ggcf.onrender.com",
   "alacena.erickdonado.com": "recetas-ia-rwzn.onrender.com",
+  "etymon.erickdonado.com": "etymon-dpsu.onrender.com",
 };
 
 export default {

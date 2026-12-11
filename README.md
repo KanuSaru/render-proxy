@@ -12,6 +12,7 @@ Render's free workspace allows only two custom domains. This Worker answers on a
 |---|---|
 | `otp.erickdonado.com` | [otp-auth-fastapi](https://github.com/KanuSaru/otp-auth-fastapi) |
 | `alacena.erickdonado.com` | [alacena](https://github.com/KanuSaru/alacena) |
+| `etymon.erickdonado.com` | [etymon](https://github.com/KanuSaru/etymon) |
 
 Static sites (GitHub Pages) don't need it: Pages has no custom-domain limit.
 
