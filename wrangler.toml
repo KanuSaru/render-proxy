@@ -14,3 +14,8 @@ routes = [
   { pattern = "unearth.erickdonado.com", custom_domain = true },
   { pattern = "etymon.erickdonado.com", custom_domain = true },   # redirects to unearth (MOVED in worker.js)
 ]
+
+# Last good copy of each app's start page and files, shown while Render wakes the app (see worker.js).
+[[kv_namespaces]]
+binding = "SHELLS"
+id = "568626a3b08e40809d2617fe9795e442"
